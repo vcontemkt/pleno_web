@@ -4,7 +4,7 @@ Este repositorio contiene la carta digital QR de PLENO. Es una aplicación está
 
 ## URL pública
 
-La web se publica en `https://vcontemkt.github.io/pleno_web/` una vez que se active GitHub Pages y finalice la primera ejecución del flujo de despliegue.
+La carta está publicada en **https://vcontemkt.github.io/pleno_web/** con HTTPS activo.
 
 ## Estructura
 
@@ -18,6 +18,19 @@ La web se publica en `https://vcontemkt.github.io/pleno_web/` una vez que se act
 ## Actualizar la carta
 
 Tras aprobar un cambio, modifica el contenido o los estilos, prueba localmente con `pnpm dev`, comprueba la producción con `pnpm build`, y súbelo a `main`. GitHub Pages desplegará la actualización de forma automática. Mantén los recursos visuales en `client/public/assets/` y usa la función `asset()` de `Home.tsx` para referenciarlos.
+
+Para una actualización manual desde PowerShell, usa este flujo desde la carpeta local del repositorio:
+
+```powershell
+git pull origin main
+pnpm install
+pnpm build
+git add .
+git commit -m "chore: actualizar carta PLENO"
+git push origin main
+```
+
+El flujo `.github/workflows/deploy.yml` compila y publica cada `push` a `main`; no hace falta subir manualmente la carpeta `dist` ni usar una rama `gh-pages`.
 
 ## Notas de publicación
 
